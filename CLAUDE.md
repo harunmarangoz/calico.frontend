@@ -1,7 +1,10 @@
 # CLAUDE.md
 
-Guidance for Claude Code in `calico.frontend`: the Calico web panel (admin, fleet, tenant
-themes). It runs in the browser and talks only to Calico Cloud, never to a box directly.
+Guidance for Claude Code in `calico.frontend`: the Calico web panel for installer teams and
+contractors (projects, blocks, units, box status, handover to the owner; later fleet). It runs in
+the browser and talks only to Calico Cloud, never to a box directly. It is built after the first
+contract (Linear KED-361, milestone S3); see `calico.root/docs/mvp-kapsami.md` and
+`calico.root/docs/kararlar.md` (K-57).
 
 ## MVP Stage
 
@@ -12,6 +15,7 @@ abstractions for requirements that don't exist yet, file gaps in Linear.
 wired in (tokens, fonts, icons, light/dark/system theme picker), and a sidebar with three
 sections (Evler, Filo, Temalar) that are placeholders until the cloud services exist: identity
 (KED-275), home registry (KED-276), fleet (KED-280, KED-281). No API client, no sign-in yet.
+The sections predate the installer/contractor decision and get reshaped in KED-361.
 
 ## Essential Docs
 
