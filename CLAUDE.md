@@ -30,7 +30,7 @@ No `TASKS.md`.
 
 `@harunmarangoz/calico-design` (design tokens and icons, repo `calico.design`) is a private
 package on GitHub Packages; `.npmrc` reads `NPM_TOKEN`. Locally: a GitHub token with
-`read:packages` in `NPM_TOKEN`. CI uses the workflow's `GITHUB_TOKEN` (the package must grant
+`read:packages` in `NPM_TOKEN`. The CI workflow uses its `GITHUB_TOKEN` (the package must grant
 this repository read access).
 
 ```sh
@@ -40,17 +40,24 @@ npm run lint        # oxlint
 npm run typecheck   # tsc -b
 npm test            # vitest
 npm run build       # typecheck + production build into dist/
-npm run format      # Prettier (CI runs prettier --check)
+npm run format      # Prettier (check with npx prettier --check .)
 
 # Production image (Nginx serving dist/): the token reaches npm ci only, as a build secret
 docker build --secret id=npm_token,env=NPM_TOKEN -t calico-web .
 ```
 
-**Deploying:** `.github/workflows/image.yml` publishes `ghcr.io/harunmarangoz/calico-web`
-(`:sha-<commit>` from main, `:<version>` from a `v<version>` tag). The stack that runs it —
+**Deploying:** `.github/workflows/image.yml`, run by hand, publishes `ghcr.io/harunmarangoz/calico-web`
+(`:sha-<commit>` when run on main, `:<version>` when run on a `v<version>` tag). The stack that runs it —
 local, staging, prod, Cloudflare Tunnel — is `calico.root/deploy` (README there); the panel
 reaches the Cloud API at `/api` on its own origin through that stack's gateway. With the local
 stack up, `npm run dev` proxies `/api` to it (`CALICO_API_URL`, default `http://localhost:8000`).
+
+## CI
+
+GitHub Actions run only by hand (`workflow_dispatch`) during the MVP: they cost money. Agents
+never trigger a workflow (`gh workflow run`, re-runs) and run the checks locally instead:
+`npx prettier --check . && npm run lint && npm test && npm run build`. Only Harun runs a
+workflow.
 
 ## Layout
 
@@ -85,7 +92,7 @@ nginx/              # the image's server config: SPA fallback, caching, security
 
 ## Definition of Done
 
-- [ ] `npx prettier --check .`, `npm run lint`, `npm test` and `npm run build` pass (CI runs all four)
+- [ ] `npx prettier --check .`, `npm run lint`, `npm test` and `npm run build` pass, run locally (CI is manual-only)
 - [ ] Works in light and dark theme and at phone width
 - [ ] New strings in `strings.ts`, nothing branded "Home Assistant"
 - [ ] Linear issue updated, including known gaps
