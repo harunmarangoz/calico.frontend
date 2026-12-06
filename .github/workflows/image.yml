@@ -1,16 +1,13 @@
 name: Image
 
 # Builds the panel's image and publishes it to ghcr.io/harunmarangoz/calico-web:
-#   push to main  → :main and :sha-<short commit>  (staging pins the sha tag)
-#   tag v1.4.0    → :1.4.0                          (production pins the version)
-#   pull request  → built, not published
+#   run on main      → :main and :sha-<short commit>  (staging pins the sha tag)
+#   run on tag v1.4.0 → :1.4.0                         (production pins the version)
+# During the MVP this workflow runs only by hand (Actions cost money); Harun runs it:
+#   gh workflow run image.yml --ref main   |   --ref v1.4.0 (push the tag first)
 # Deploying is calico.root/deploy: set WEB_TAG in the environment's env file, run bin/deploy.
 
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
 concurrency:
