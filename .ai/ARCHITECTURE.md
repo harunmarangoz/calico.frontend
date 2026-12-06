@@ -36,8 +36,8 @@ Calico Cloud's API behind Cloudflare + Nginx) and never reaches a box directly.
   response a CSP (`'self'` plus Google Fonts), `X-Frame-Options: DENY`, `nosniff`,
   `Referrer-Policy`, `Permissions-Policy`. HSTS and compression to the browser are Cloudflare's.
 - **Publishing** (`.github/workflows/image.yml`): `ghcr.io/harunmarangoz/calico-web` for amd64
-  and arm64; `:main` and `:sha-<commit>` on main, `:<version>` on a `v<version>` tag; pull
-  requests build without publishing.
+  and arm64; `:main` and `:sha-<commit>` when run on main, `:<version>` when run on a
+  `v<version>` tag. During the MVP it runs only by hand (`workflow_dispatch`); Harun runs it.
 - **Running it:** `calico.root/deploy`. A gateway in front routes `/api/` to the Cloud API and
   everything else here, so the panel calls its API on the same origin (no CORS, `connect-src
 'self'`). Cloudflare Tunnel reaches the gateway on staging and prod.
